@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Check } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import useEmblaCarousel from 'embla-carousel-react';
 
 type WelcomeOption = {
   icon: string;
@@ -298,9 +299,11 @@ export default function Quiz() {
             variants={containerVariants}
           >
             <motion.div className="text-center mb-12" variants={itemVariants}>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-primary">
-                NAIPER'S<br />CLUB
-              </h1>
+              <img 
+                src="/logo-naipers.png" 
+                alt="Naiper's Club" 
+                className="w-64 md:w-80 mx-auto mb-6"
+              />
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 {currentQuestion.title}
               </h2>
@@ -433,6 +436,30 @@ export default function Quiz() {
 
   if (currentQuestion.type === "testimonials") {
     const stringOptions = currentQuestion.options as string[];
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
+    const [selectedIndex, setSelectedIndex] = useState(0);
+
+    const testimonials = [
+      '/testimonials/depoimento-1.jpg',
+      '/testimonials/depoimento-2.jpg',
+      '/testimonials/depoimento-3.jpg',
+      '/testimonials/depoimento-4.jpg',
+      '/testimonials/depoimento-5.jpg',
+      '/testimonials/depoimento-6.jpg',
+      '/testimonials/depoimento-7.jpg',
+      '/testimonials/depoimento-8.jpg',
+    ];
+
+    useEffect(() => {
+      if (!emblaApi) return;
+      emblaApi.on('select', () => {
+        setSelectedIndex(emblaApi.selectedScrollSnap());
+      });
+    }, [emblaApi]);
+
+    const scrollPrev = () => emblaApi?.scrollPrev();
+    const scrollNext = () => emblaApi?.scrollNext();
+
     return (
       <AnimatePresence mode="wait">
         <motion.div 
@@ -444,14 +471,16 @@ export default function Quiz() {
           exit="exit"
         >
           <motion.div 
-            className="max-w-3xl w-full"
+            className="max-w-4xl w-full"
             variants={containerVariants}
           >
             <motion.div className="mb-8" variants={itemVariants}>
               <div className="text-center mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold mb-6 text-primary">
-                  NAIPER'S<br />CLUB
-                </h1>
+                <img 
+                  src="/logo-naipers.png" 
+                  alt="Naiper's Club" 
+                  className="w-64 md:w-80 mx-auto mb-6"
+                />
               </div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-semibold text-white/60">Pergunta 4 de 5</span>
@@ -468,19 +497,66 @@ export default function Quiz() {
             </motion.div>
 
             <motion.h2 
-              className="text-2xl md:text-3xl font-bold text-center mb-12"
+              className="text-2xl md:text-3xl font-bold text-center mb-8"
               variants={itemVariants}
             >
               {currentQuestion.title}
             </motion.h2>
 
             <motion.div 
-              className="mb-12 bg-white/5 border border-white/10 rounded-2xl p-6 text-center"
+              className="mb-12 relative"
               variants={itemVariants}
-              whileHover={{ scale: 1.02 }}
             >
-              <p className="text-white/60 mb-2">[Vídeos de depoimentos dos membros]</p>
-              <p className="text-sm text-white/40">Imagens de WhatsApp com depoimentos</p>
+              <div className="overflow-hidden rounded-2xl" ref={emblaRef}>
+                <div className="flex">
+                  {testimonials.map((testimonial, index) => (
+                    <div key={index} className="flex-[0_0_100%] min-w-0 px-4">
+                      <div className="relative aspect-[9/16] max-h-[500px] mx-auto rounded-xl overflow-hidden border-2 border-primary/30 shadow-2xl shadow-primary/20">
+                        <img
+                          src={testimonial}
+                          alt={`Depoimento ${index + 1}`}
+                          className="w-full h-full object-contain bg-white/5"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                onClick={scrollPrev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-primary/20 hover:bg-primary/40 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-200 z-10"
+                aria-label="Anterior"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              <button
+                onClick={scrollNext}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-primary/20 hover:bg-primary/40 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-200 z-10"
+                aria-label="Próximo"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+
+              <div className="flex justify-center gap-2 mt-6">
+                {testimonials.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => emblaApi?.scrollTo(index)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      index === selectedIndex
+                        ? 'w-8 bg-primary'
+                        : 'w-2 bg-white/30 hover:bg-white/50'
+                    }`}
+                    aria-label={`Ir para depoimento ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <p className="text-center text-sm text-white/60 mt-4">
+                {selectedIndex + 1} de {testimonials.length} depoimentos
+              </p>
             </motion.div>
 
             <motion.div 
@@ -527,9 +603,11 @@ export default function Quiz() {
           variants={containerVariants}
         >
           <motion.div className="text-center mb-8" variants={itemVariants}>
-            <h1 className="text-3xl md:text-4xl font-bold mb-6 text-primary">
-              NAIPER'S<br />CLUB
-            </h1>
+            <img 
+              src="/logo-naipers.png" 
+              alt="Naiper's Club" 
+              className="w-64 md:w-80 mx-auto mb-6"
+            />
           </motion.div>
 
           <motion.div className="mb-8" variants={itemVariants}>

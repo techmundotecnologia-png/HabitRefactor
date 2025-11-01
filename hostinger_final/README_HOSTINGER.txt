@@ -7,8 +7,10 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ✅ index.html            - Página principal do quiz
-✅ assets/               - CSS e JavaScript compilados
+✅ assets/               - CSS e JavaScript compilados (React + Tailwind)
 ✅ favicon.png           - Ícone do site
+✅ logo-naipers.png      - Logo do Naiper's Club
+✅ testimonials/         - 8 imagens de depoimentos do WhatsApp
 ✅ config.php            - Configurações de banco de dados e admin
 ✅ tracking.php          - API de tracking de métricas
 ✅ login.php             - Página de login do administrador
@@ -88,7 +90,9 @@
 5. Arquivos para upload:
    ✅ index.html
    ✅ favicon.png
+   ✅ logo-naipers.png
    ✅ assets/ (pasta inteira)
+   ✅ testimonials/ (pasta inteira com 8 imagens)
    ✅ config.php
    ✅ tracking.php
    ✅ login.php
@@ -165,6 +169,10 @@ O dashboard mostra:
 ✅ SOLUÇÃO: Verifique se o tracking.php está funcionando
             Teste acessando: seusite.com/tracking.php
 
+❌ PROBLEMA: Imagens dos depoimentos não aparecem
+✅ SOLUÇÃO: Verifique se a pasta testimonials/ foi enviada
+            Certifique-se que as permissões estão corretas (755)
+
 
 📞 SUPORTE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -182,9 +190,19 @@ Para dúvidas sobre o banco de dados:
 
 Seu quiz do Naiper's Club está 100% funcional com:
 ✅ 7 páginas completas do funil
+✅ Logo do Naiper's Club em todas as páginas
+✅ Carrossel de depoimentos do WhatsApp (8 imagens reais)
 ✅ Design preto e amarelo responsivo
 ✅ Animações suaves
 ✅ Sistema de tracking automático
 ✅ Painel administrativo completo
+
+Tecnologias utilizadas:
+✅ React 18 (compilado para JavaScript puro)
+✅ Tailwind CSS (compilado para CSS puro)
+✅ Embla Carousel (carrossel profissional)
+✅ Framer Motion (animações suaves)
+✅ PHP 7.4+ (backend)
+✅ MySQL (banco de dados)
 
 Boas vendas! 🚀💰
